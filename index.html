@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Películas Infantiles Gratis 🆓</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0a0a0a; /* Dark background */
+      color: #00ffff; /* Cyan accent */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #00ffff;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 300px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: 2px solid #00ffff;
+      outline: none;
+      font-size: 1rem;
+      background: #111;
+      color: #fff;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      width: 100%;
+      max-width: 600px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    li {
+      background: #111;
+      border: 2px solid #00ffff;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    li:hover {
+      background: #00ffff;
+      color: #000;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 5px;
+      margin-bottom: 5px;
+    }
+
+    video {
+      margin-top: 20px;
+      width: 80%;
+      max-width: 720px;
+      border-radius: 10px;
+      border: 3px solid #00ffff;
+      box-shadow: 0 0 20px #00ffff;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Películas Infantiles Gratis 🆓</h1>
+  <input type="text" id="buscador" placeholder="Busca tu película...">
+
+  <ul id="listaPeliculas">
+    <li data-video="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4">
+      <img src="https://via.placeholder.com/150x200?text=Rapunzel" alt="Rapunzel">
+      Rapunzel
+    </li>
+    <li data-video="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4">
+      <img src="https://via.placeholder.com/150x200?text=Frozen" alt="Frozen">
+      Frozen
+    </li>
+    <li data-video="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4">
+      <img src="https://via.placeholder.com/150x200?text=La+Sirenita" alt="La Sirenita">
+      La Sirenita
+    </li>
+    <li data-video="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4">
+      <img src="https://via.placeholder.com/150x200?text=Mulan" alt="Mulán">
+      Mulán
+    </li>
+    <li data-video="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4">
+      <img src="https://via.placeholder.com/150x200?text=Rapunzel+2" alt="Rapunzel 2">
+      Rapunzel 2: La aventura
+    </li>
+    <li data-video="https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4">
+      <img src="https://via.placeholder.com/150x200?text=Aventura+Animada" alt="Aventura Animada">
+      Aventura Animada
+    </li>
+  </ul>
+
+  <video id="pelicula" controls>
+    <source src="" type="video/mp4">
+    Tu navegador no soporta video HTML5.
+  </video>
+
+  <script>
+    const buscador = document.getElementById('buscador');
+    const listaPeliculas = document.getElementById('listaPeliculas');
+    const video = document.getElementById('pelicula');
+
+    // Filtrar películas por buscador
+    buscador.addEventListener('input', () => {
+      const filtro = buscador.value.toLowerCase();
+      Array.from(listaPeliculas.children).forEach(li => {
+        if (li.textContent.toLowerCase().includes(filtro)) {
+          li.style.display = 'block';
+        } else {
+          li.style.display = 'none';
+        }
+      });
+    });
+
+    // Reproducir video al hacer click en la película
+    Array.from(listaPeliculas.children).forEach(li => {
+      li.addEventListener('click', () => {
+        const url = li.getAttribute('data-video');
+        video.src = url;
+        video.style.display = 'block';
+        video.play();
+      });
+    });
+  </script>
+</body>
+</html>
